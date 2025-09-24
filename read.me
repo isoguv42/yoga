@@ -1,0 +1,92 @@
+# Instructor Studio Engine — Project README
+
+## Overview
+
+Build a modular, drag-and-drop online studio builder for yoga and pilates instructors. Each instructor creates a fully customizable digital studio—block-based design, live & recorded class modules, integrated payment, material upload, community features, and analytics—all with zero coding needed. Use established open-source tools and SaaS integrations for stability and speed.
+
+## Key Functionalities
+
+- **Studio Builder**: Visual, drag-and-drop, component block editor (Header, About, Classes/Calendar, Video, Materials, Gallery, Chat, Reviews, Pricing, etc.)
+- **Prompt/AI Editing**: Instructors can use a prompt/chat box (e.g. "Add schedule section, make bio background blue") to modify studio via commands.
+- **Instructor Profile**: Custom bio, photo, certifications, social links, intro video, unique studio URL (/studio/{slug}; later: {slug}.domain.com).
+- **Class & Booking**: Group/private, live/recorded, recurring/one-off classes; automatic booking calendar; payment with Stripe (iDEAL)/PayPal; first-class free; reminders.
+- **Video Integration**: Embedded live video/stream (Daily.co API or Jitsi/Zoom), on-demand video library, optional recording and replay.
+- **Materials Upload**: Add video, audio, PDF, images, links as blocks; attach to classes, set access permissions.
+- **Community & Social**: Chat/forum, reviews/testimonials, student leaderboard, referral and achievement points.
+- **Analytics**: Instructor dashboard—bookings, revenue, engagement, student activity.
+
+## Technical Requirements
+
+- Visual builder: Use GrapesJS (MIT), Craft.js (MIT), or Builder.io (free plan).
+- Store studio block/page structure as JSON in backend (Supabase/Firebase).
+- Modular, reusable code—clean separation of blocks/components.
+- Payments: Stripe (with iDEAL) and PayPal SDKs; test mode, refund logic, error handling.
+- Video: Daily API (preferred), fallback to open-source Jitsi or Zoom.
+- Storage: Supabase or Firebase for user data, materials/media.
+- Notifications: Email (EmailJS), push (Firebase Cloud Messaging), SMS if feasible.
+- All data/actions transactional and recoverable.
+- GDPR and security compliance.
+
+## Folder Structure Example
+
+```
+/
+|-- README.md
+|-- frontend/
+|   |-- builder/
+|   |-- blocks/
+|   |-- templates/
+|   |-- prompts/
+|   |-- community/
+|   |-- auth/
+|   |-- student/
+|-- backend/
+|   |-- db/
+|   |-- payments/
+|   |-- storage/
+|   |-- notifications/
+|-- .env.example
+```
+
+## MVP User Flow
+
+- Instructor signs up → onboarding wizard (sequential info blocks: bio, calendar, classes, materials, branding).
+- Visual builder: drag, drop, and reorder blocks; prompt box for natural language actions.
+- Add classes, set pricing/schedule, upload materials/videos.
+- Preview and publish studio, get unique link.
+- Student visits studio, books/pays, joins live or on-demand sessions, accesses materials, interacts via chat/community.
+
+## Third-party Integrations
+
+- **Block Builder:** GrapesJS, Craft.js, or Builder.io
+- **Backend:** Supabase or Firebase
+- **Payments:** Stripe (iDEAL), PayPal
+- **Video:** Daily API, Jitsi, Zoom
+- **Notifications:** EmailJS, Firebase Cloud Messaging, etc.
+
+## Prompt/AI Integration
+
+- Chat/prompt input triggers block actions via OpenAI API or Gemini API.
+- Log all prompt actions; allow undo/recovery.
+
+## QA & Stability
+
+- Stripe payments in test mode; refund and edge-case management.
+- Daily.co video events verified for joining, recording, error handling.
+- File upload and storage with access control enforced.
+- Error boundaries and crash reporting.
+- Secure, authenticated data flows.
+
+## References
+
+- [GrapesJS](https://grapesjs.com/)
+- [Craft.js](https://github.com/prevwong/craft.js)
+- [Daily API](https://www.daily.co/)
+- [Stripe Docs](https://stripe.com/docs/)
+- [Supabase Docs](https://supabase.com/docs)
+- [Jitsi](https://jitsi.github.io/handbook/docs/dev-guide/dev-guide-iframe)
+- [OpenAI Function Calling](https://platform.openai.com/docs/guides/function-calling)
+
+---
+
+**Build an instructor-focused, flexible digital studio engine for yoga/pilates creators, leveraging proven open-source tools and robust integrations for payments, video, and storage. All studio editing and layout logic must be available via both visual builder and prompt-based commands. Deliver clean, modular, and reliable code for immediate use.**

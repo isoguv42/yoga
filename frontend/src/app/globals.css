@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --surface: #fdfdfb;
+  --surface-elevated: #ffffff;
+  --surface-muted: #f4f1ec;
+  --ink: #1b1b18;
+  --ink-muted: #4f463c;
+  --accent: #ff8c42;
+  --accent-muted: #ffb073;
+  --accent-dark: #e56e1d;
+  --success: #3cb179;
+  --danger: #d54848;
+  --border: #e6e0d6;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.glass {
+  background: color-mix(in srgb, var(--surface-elevated) 80%, transparent);
+  backdrop-filter: blur(16px);
+}
